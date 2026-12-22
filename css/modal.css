@@ -1,0 +1,137 @@
+
+/* =========================================
+   RESUME MODAL - CINEMATIC DESIGN
+========================================= */
+
+/* Modal Background */
+.resume-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.88);
+
+    backdrop-filter: blur(15px);
+
+    z-index: 5000;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+/* Active Modal */
+.resume-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Resume Container */
+.resume-container {
+    position: relative;
+
+    width: 90%;
+    max-width: 950px;
+
+    height: 85vh;
+
+    background: var(--charcoal);
+
+    border: 1px solid rgba(163, 28, 27, 0.6);
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 30px rgba(163, 28, 27, 0.2),
+        0 0 80px rgba(0, 0, 0, 0.8);
+
+    transform: scale(0.9);
+
+    transition: transform 0.4s ease;
+}
+
+/* Modal Open Animation */
+.resume-modal.active .resume-container {
+    transform: scale(1);
+}
+
+/* Resume PDF */
+.resume-container iframe {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    background: var(--charcoal);
+}
+
+/* Close Button */
+.close-resume {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--crimson);
+
+    color: var(--white);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 50%;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition: all 0.3s ease;
+}
+
+.close-resume:hover {
+    transform: rotate(90deg) scale(1.1);
+
+    box-shadow:
+        0 0 20px rgba(163, 28, 27, 0.8);
+}
+
+/* Mobile Modal */
+@media (max-width: 600px) {
+
+    .resume-modal {
+        padding: 10px;
+    }
+
+    .resume-container {
+        width: 100%;
+        height: 90vh;
+
+        border-radius: 10px;
+    }
+
+    .close-resume {
+        width: 35px;
+        height: 35px;
+
+        font-size: 24px;
+    }
+
+}
